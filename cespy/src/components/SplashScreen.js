@@ -4,22 +4,29 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 export default function SplashScreen() {
-  const [loading, setLoading] = useState(true);
+  const [visible, setVisible] = useState(false);
   const [fade, setFade] = useState(false);
 
   useEffect(() => {
-    // Al cargar la página, mostramos el loader y luego lo desvanecemos
+    // Mostrar splash solo una vez por sesión
+    const hasShown = sessionStorage.getItem("cespy_splash_shown");
+    if (hasShown) {
+      return;
+    }
+
+    setVisible(true);
     const timer = setTimeout(() => {
-      setFade(true); // Inicia la animación
+      setFade(true);
       setTimeout(() => {
-        setLoading(false); // Se quita del DOM una vez terminada la animación
-      }, 500); // 500ms es lo que dura el fade-out
-    }, 1500); // Se mostrará por lo menos 1.5 segundos
+        setVisible(false);
+        sessionStorage.setItem("cespy_splash_shown", "true");
+      }, 300);
+    }, 700);
 
     return () => clearTimeout(timer);
   }, []);
 
-  if (!loading) return null;
+  if (!visible) return null;
 
   return (
     <div
@@ -35,40 +42,34 @@ export default function SplashScreen() {
         justifyContent: "center",
         alignItems: "center",
         zIndex: 99999,
-        transition: "opacity 0.5s ease-out, visibility 0.5s ease-out",
+        transition: "opacity 0.3s ease-out, visibility 0.3s ease-out",
         opacity: fade ? 0 : 1,
         visibility: fade ? "hidden" : "visible",
       }}
     >
-      <div style={{ position: "relative", marginBottom: "2rem" }}>
+      <div style={{ marginBottom: "16px" }}>
         <Image
           src="/images/cespy.webp"
-          alt="Cargando CESPY..."
-          width={150}
-          height={150}
+          alt="Corporativo CESPY de Yucatán"
+          width={110}
+          height={110}
           priority
-          style={{ 
-            objectFit: "contain",
-            animation: "pulseLogo 2s infinite ease-in-out"
-          }}
+          style={{ objectFit: "contain" }}
         />
       </div>
-      
-      <div className="spinner-border text-warning" role="status" style={{ width: "2rem", height: "2rem" }}>
-        <span className="visually-hidden">Cargando...</span>
-      </div>
-      
-      <p className="text-warning mt-3 fw-bold tracking-wider" style={{ letterSpacing: "2px" }}>
-        CARGANDO...
-      </p>
 
-      <style jsx global>{`
-        @keyframes pulseLogo {
-          0% { transform: scale(0.95); opacity: 0.8; }
-          50% { transform: scale(1.05); opacity: 1; }
-          100% { transform: scale(0.95); opacity: 0.8; }
-        }
-      `}</style>
+      <p
+        style={{
+          fontFamily: "var(--font-heading)",
+          fontSize: "11px",
+          color: "var(--cespy-blue-light)",
+          letterSpacing: "0.2em",
+          textTransform: "uppercase",
+          fontWeight: 700,
+        }}
+      >
+        Corporativo CESPY de Yucatán
+      </p>
     </div>
   );
 }

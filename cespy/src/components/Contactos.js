@@ -109,13 +109,13 @@ export default function Contactos() {
 
               {/* BOTONES */}
               <div className="d-flex flex-column flex-md-row gap-3 mt-5">
-                <button type="submit" className="btn btn-success btn-lg w-100 rounded-pill fw-bold hover-lift">
-                  <span className="me-2">📲</span> Enviar por WhatsApp
+                <button type="submit" className="btn btn-warning btn-lg w-100 fw-bold hover-lift">
+                  Enviar por WhatsApp →
                 </button>
 
                 {/* Este botón ejecuta handleEmailSubmit que ahora valida antes de enviar */}
-                <button type="button" onClick={handleEmailSubmit} className="btn btn-outline-warning btn-lg w-100 rounded-pill fw-bold hover-lift" disabled={loading}>
-                  {loading ? "Enviando..." : "✉️ Enviar por Correo"}
+                <button type="button" onClick={handleEmailSubmit} className="btn btn-outline-light btn-lg w-100 fw-bold hover-lift" disabled={loading}>
+                  {loading ? "Enviando..." : "Enviar por Correo"}
                 </button>
               </div>
             </form>

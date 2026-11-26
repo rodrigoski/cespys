@@ -3,7 +3,7 @@
 import React from "react";
 
 export default function WhatsAppButton() {
-  const phoneNumber = "529994983427"; // Teléfono principal de CESPY
+  const phoneNumber = "529999804155"; // Teléfono oficial CESPY
   const message = "Hola, me gustaría obtener más información sobre sus servicios de seguridad privada.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

@@ -1,73 +1,54 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import { Geist, Geist_Mono } from "next/font/google";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import BootstrapClient from "@/components/BootstrapClient";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SplashScreen from "@/components/SplashScreen";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata = {
   title: {
-    default: 'CESPY | Seguridad Privada en Mérida y Yucatán',
-    template: '%s | CESPY Seguridad'
+    default: "CESPY | Seguridad Privada en Mérida y Yucatán",
+    template: "%s | CESPY Seguridad Privada",
   },
-  description: 'Empresa líder de seguridad privada en Mérida. Ofrecemos guardias intramuros, escoltas, vigilancia residencial y corporativa con personal altamente capacitado.',
+  description:
+    "Corporativo Especializado en Seguridad Privada Yucatán. Guardias certificados SSP, vigilancia intramuros, seguridad residencial, escoltas ejecutivos y limpieza empresarial con REPSE.",
   keywords: [
-    // Marca
-    'CESPY',
-    'CESPY Seguridad Privada',
-    
-    // Servicios principales
-    'seguridad privada',
-    'guardias de seguridad',
-    'vigilancia',
-    'escoltas',
-    'protección patrimonial',
-    'custodia de bienes',
-    'seguridad intramuros',
-    'seguridad extramuros',
-    
-    // Ubicaciones
-    'seguridad privada en Merida',
-    'seguridad privada en Yucatan',
-    'vigilancia en Merida',
-    'empresas de seguridad en Yucatan',
-    
-    // Sectores
-    'seguridad residencial',
-    'seguridad para empresas',
-    'seguridad industrial',
-    'seguridad para eventos',
-    'vigilancia para fraccionamientos',
-    
-    // Términos de búsqueda
-    'agencias de seguridad privada',
-    'contratación de guardias',
-    'servicios de vigilancia 24 horas',
-    'prevención de robos',
-    'control de accesos'
+    "CESPY",
+    "CESPY Seguridad Privada",
+    "seguridad privada en Merida",
+    "guardias de seguridad Merida",
+    "vigilancia privada Yucatan",
+    "seguridad residencial privada",
+    "seguridad corporativa Merida",
+    "limpieza empresarial REPSE",
   ],
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
-
-import SplashScreen from "@/components/SplashScreen";
-
-import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function RootLayout({ children }) {
   return (
     <html lang="es">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className={`${outfit.variable} ${plusJakartaSans.variable}`}>
         <SplashScreen />
         <Navbar />
-        {children}
+        <main>{children}</main>
+        <Footer />
         <WhatsAppButton />
         <BootstrapClient />
       </body>

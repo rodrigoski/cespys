@@ -54,7 +54,7 @@ const AnimatedCounter = ({ endValue, duration = 2000, prefix = '', suffix = '', 
       const progress = timestamp - startTime;
       const percentage = Math.min(progress / duration, 1);
 
-      // 💡 FUNCIÓN CLAVE: Math.sin crea una curva de aceleración suave (ease-out)
+      // FUNCIÓN CLAVE: Math.sin crea una curva de aceleración suave (ease-out)
       // El contador empieza lento y acelera hasta llegar al valor final.
       const currentValue = Math.floor(start + finalNumber * Math.sin(percentage * (Math.PI / 2)));
       

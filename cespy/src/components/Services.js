@@ -159,9 +159,9 @@ export default function Services() {
             </p>
             
             <ul className="list-unstyled fs-5 text-white-50 mb-5">
-              <li className="mb-2"><span className="text-info me-2">✔</span> Personal confiable y capacitado</li>
-              <li className="mb-2"><span className="text-info me-2">✔</span> Ahorro de tiempo y gestión</li>
-              <li className="mb-2"><span className="text-info me-2">✔</span> Atención a cualquier establecimiento</li>
+              <li className="mb-2"><span className="text-warning me-2">—</span> Personal confiable y capacitado</li>
+              <li className="mb-2"><span className="text-warning me-2">—</span> Ahorro de tiempo y gestión</li>
+              <li className="mb-2"><span className="text-warning me-2">—</span> Atención a cualquier establecimiento</li>
             </ul>
 
             {/* Botón con el texto que pediste */}
