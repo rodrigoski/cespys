@@ -219,8 +219,8 @@ export default function Home() {
             <Link href="/contacto" className="cespy-btn-primary">
               Solicitar Cotización Formal
             </Link>
-            <a href="tel:9999804155" className="cespy-btn-ghost">
-              Llamar a Coordinación: 999 980 4155
+            <a href="tel:+529994983427" className="cespy-btn-ghost">
+              Llamar a Coordinación: 999 498 3427
             </a>
           </div>
         </div>

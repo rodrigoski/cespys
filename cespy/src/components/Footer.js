@@ -109,14 +109,14 @@ export default function Footer() {
                   Línea Directa y Coordinación
                 </span>
                 <a
-                  href="tel:9999804155"
+                  href="tel:+529994983427"
                   style={{
                     color: "var(--cespy-white)",
                     fontWeight: 700,
                     fontSize: "16px",
                   }}
                 >
-                  999 980 4155
+                  999 498 3427
                 </a>
               </li>
 

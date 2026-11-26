@@ -196,8 +196,8 @@ export default function ServiciosPage() {
             <Link href="/contacto" className="cespy-btn-primary">
               Solicitar Cotización
             </Link>
-            <a href="tel:9999804155" className="cespy-btn-ghost">
-              Llamar Directamente: 999 980 4155
+            <a href="tel:+529994983427" className="cespy-btn-ghost">
+              Llamar Directamente: 999 498 3427
             </a>
           </div>
         </div>

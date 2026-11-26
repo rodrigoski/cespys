@@ -142,7 +142,7 @@ export default function AboutUs() {
             <div className="cespy-contact-card" style={{ marginBottom: 0 }}>
               <div className="label">Celular y Coordinación</div>
               <div className="val">
-                <a href="tel:9999804155">999 980 4155</a>
+                <a href="tel:+529994983427">999 498 3427</a>
               </div>
             </div>
           </div>

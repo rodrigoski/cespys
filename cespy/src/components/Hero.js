@@ -69,7 +69,7 @@ export default function Hero() {
             quality={85}
           />
           {/* Difuminado hacia abajo para conectar con el fondo negro de la siguiente sección */}
-          <div 
+          <div
             className="position-absolute bottom-0 start-0 w-100"
             style={{
               height: "25vh",
@@ -94,7 +94,7 @@ export default function Hero() {
               Más de 6 años brindando servicios de seguridad privada con
               personal altamente capacitado.
             </p>
-                        <h5 className="text-warning mb-3 animate-fade-in-up">
+            <h5 className="text-warning mb-3 animate-fade-in-up">
               Cobertura en <strong>todo el sureste mexicano</strong>.
             </h5>
 
@@ -109,11 +109,11 @@ export default function Hero() {
               <a href="#nosotros" className="btn btn-outline-light btn-lg">
                 Nosotros
               </a>
-              
+
             </div>
-            
+
           </div>
-          
+
         </div>
       </section>
     </>

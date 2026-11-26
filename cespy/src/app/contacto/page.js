@@ -48,7 +48,7 @@ function ContactFormContent() {
       `Línea de Servicio: ${servicio}\n\n` +
       `Detalles del Requerimiento:\n${mensaje}`;
 
-    const url = `https://wa.me/529999804155?text=${encodeURIComponent(texto)}`;
+    const url = `https://wa.me/529994983427?text=${encodeURIComponent(texto)}`;
     window.open(url, "_blank");
   };
 
@@ -82,7 +82,7 @@ function ContactFormContent() {
       console.error(error);
       setStatusMessage({
         type: "error",
-        text: "Ocurrió un error al enviar el correo. Por favor contáctenos directamente al 999 980 4155.",
+        text: "Ocurrió un error al enviar el correo. Por favor contáctenos directamente al 999 498 3427.",
       });
     } finally {
       setLoadingEmail(false);
@@ -292,7 +292,7 @@ export default function ContactoPage() {
               <div className="cespy-contact-card">
                 <div className="label">Línea Directa y Coordinación</div>
                 <div className="val">
-                  <a href="tel:9999804155">999 980 4155</a>
+                  <a href="tel:+529994983427">999 498 3427</a>
                 </div>
                 <div className="desc">
                   Atención operativa continua, cotizaciones y reportes de guardia 24 horas.

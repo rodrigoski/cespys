@@ -224,7 +224,7 @@ export default async function ServicioDetallePage({ params }) {
                   </Link>
 
                   <a
-                    href="https://wa.me/529999804155"
+                    href="https://wa.me/529994983427"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="cespy-btn-ghost w-100"
@@ -247,8 +247,8 @@ export default async function ServicioDetallePage({ params }) {
                 >
                   <div>
                     <strong>Línea Directa y Coordinación:</strong>{" "}
-                    <a href="tel:9999804155" style={{ color: "var(--cespy-blue-light)" }}>
-                      999 980 4155
+                    <a href="tel:+529994983427" style={{ color: "var(--cespy-blue-light)" }}>
+                      999 498 3427
                     </a>
                   </div>
                   <div>Registro Oficial SSP Yucatán · REPSE STPS</div>

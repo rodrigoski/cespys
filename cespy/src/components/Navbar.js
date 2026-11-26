@@ -69,7 +69,7 @@ export default function Navbar() {
         {/* ACCIONES DIRECTAS */}
         <div className="cespy-nav-actions">
           <a
-            href="tel:9999804155"
+            href="tel:+529994983427"
             className="cespy-nav-phone d-none d-lg-inline-flex"
             title="Atención Telefónica CESPY"
           >
@@ -82,7 +82,7 @@ export default function Navbar() {
             >
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
             </svg>
-            <span>999 980 4155</span>
+            <span>999 498 3427</span>
           </a>
 
           <Link href="/contacto" className="cespy-btn-primary">
