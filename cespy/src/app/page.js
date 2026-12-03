@@ -11,18 +11,19 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-      {/* 1. PORTADA PROTAGONISTA (ESTILO SERPENS: FOTOGRAFÍA ÍNTEGRA Y TEXTO EN LO NEGRO) */}
+      {/* 1. PORTADA PROTAGONISTA (BANNER PANTALLA COMPLETA) */}
       <section className="cespy-hero">
         <div className="cespy-hero-stage">
-          {/* FOTOGRAFÍA HORIZONTAL COMPLETA (NO SE CORTA; SE FUNDE NATURALMENTE EN NEGRO) */}
           <div className="cespy-hero-banner-wrap">
             <Image
               src="/images/cespyfondo.jpg"
               alt="Corporativo CESPY - Seguridad Privada en Yucatán"
-              width={1024}
-              height={426}
+              fill
               priority
+              sizes="100vw"
+              style={{ objectFit: "cover", objectPosition: "center" }}
             />
+            <div className="cespy-hero-overlay" aria-hidden="true" />
           </div>
 
           <div className="wrap cespy-hero-content-wrap">
