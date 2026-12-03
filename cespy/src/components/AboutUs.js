@@ -7,159 +7,174 @@ export default function AboutUs() {
   return (
     <section
       id="nosotros"
-      className="py-5 text-white"
-      // CAMBIO 1: Degradado elegante de Negro (#000) a Gris Oscuro (#1a1a1a)
-      // Esto prepara visualmente la página para la siguiente sección.
       style={{
-        background: "linear-gradient(to bottom, #000000 0%, #1a1a1a 100%)",
+        backgroundColor: "#000000",
+        padding: "80px 0",
+        borderTop: "1px solid var(--cespy-border)",
+        borderBottom: "1px solid var(--cespy-border)",
       }}
     >
-      <div className="container py-4">
+      <div className="container">
         {/* 1. ENCABEZADO */}
-        <div className="mb-5 text-center mx-auto" style={{ maxWidth: "900px" }}>
-          <h5 className="text-warning text-uppercase letter-spacing-2 mb-3">
-            ¿Quiénes Somos?
-          </h5>
-          <h2 className="display-4 fw-bold mb-4">Conócenos</h2>
-          <p className="fs-4 fw-light text-white-50">
-            En <strong className="text-white">CESPY</strong> brindamos servicios
-            de seguridad privada, vigilancia y custodia con{" "}
-            <strong>profesionalismo, disciplina y confianza</strong>. Nos
-            adaptamos a tus necesidades específicas para garantizar tu
-            tranquilidad.
+        <div className="mb-5 text-center mx-auto" style={{ maxWidth: "860px" }}>
+          <span className="cespy-sub-caption">
+            Corporativo CESPY de Yucatán
+          </span>
+          <h2 style={{ fontSize: "36px", fontWeight: 800, color: "var(--cespy-white)", marginBottom: "16px" }}>
+            Perfil de la Empresa
+          </h2>
+          <p style={{ fontSize: "18px", color: "var(--cespy-text-light)", lineHeight: "1.8" }}>
+            Tenemos el mejor costo-beneficio de operación en seguridad, y una
+            coordinación de 24 horas y reacción inmediata a cualquier
+            contingencia ya que somos una empresa responsable porque{" "}
+            <strong style={{ color: "var(--cespy-white)" }}>su tranquilidad es nuestro compromiso</strong>.
           </p>
         </div>
 
-        {/* 2. ESTADÍSTICAS */}
-        <div className="row text-center mb-5 border-top border-bottom border-secondary py-5">
-          <div className="col-6 col-md-3 mb-4 mb-md-0">
-            <span className="display-4 fw-bold text-warning">6+ </span>
-            <p className="fs-5 text-white mt-2">Años de Experiencia</p>
+        {/* 2. REGISTROS Y CERTIFICACIONES */}
+        <div className="row text-center mb-5 border-top border-bottom py-4" style={{ borderColor: "var(--cespy-border)" }}>
+          <div className="col-6 col-md-3 mb-3 mb-md-0">
+            <span style={{ fontSize: "36px", fontWeight: 800, color: "var(--cespy-blue-light)", display: "block" }}>6+</span>
+            <span style={{ fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--cespy-text-muted)" }}>
+              Años de Trayectoria
+            </span>
           </div>
-          <div className="col-6 col-md-3 mb-4 mb-md-0">
-            <span className="display-4 fw-bold text-warning">250+</span>
-            <p className="fs-5 text-white mt-2">Clientes Satisfechos</p>
+          <div className="col-6 col-md-3 mb-3 mb-md-0">
+            <span style={{ fontSize: "36px", fontWeight: 800, color: "var(--cespy-blue-light)", display: "block" }}>24/7</span>
+            <span style={{ fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--cespy-text-muted)" }}>
+              Coordinación Activa
+            </span>
           </div>
           <div className="col-6 col-md-3">
-            <span className="display-4 fw-bold text-warning">100%</span>
-            <p className="fs-5 text-white mt-2">Personal Certificado</p>
+            <span style={{ fontSize: "36px", fontWeight: 800, color: "var(--cespy-blue-light)", display: "block" }}>100%</span>
+            <span style={{ fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--cespy-text-muted)" }}>
+              Personal Homologado SSP
+            </span>
           </div>
           <div className="col-6 col-md-3">
-            <span className="display-4 fw-bold text-warning">REPSE</span>
-            <p className="fs-5 text-white mt-2">Avalado por STPS</p>
+            <span style={{ fontSize: "36px", fontWeight: 800, color: "var(--cespy-blue-light)", display: "block" }}>REPSE</span>
+            <span style={{ fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--cespy-text-muted)" }}>
+              Deducibilidad Fiscal STPS
+            </span>
           </div>
         </div>
 
-        {/* 3. INFORMACIÓN DETALLADA */}
-        {/* CAMBIO 2: Usamos 'align-items-start' para que los títulos estén a la misma altura siempre */}
-        <div className="row g-5 mb-5 align-items-start">
-          {/* Columna Izquierda: Estrategia */}
-          <div className="col-md-6">
-            <h3 className="text-white mb-4 fs-2 border-start border-warning border-4 ps-3">
-              Tu Seguridad, Nuestra Estrategia
-            </h3>
-            <p className="fs-5 text-white-50 mb-4 lh-lg">
-              A través de nuestro servicio tendrás la garantía de un{" "}
-              <strong className="text-white">
-                diseño especial de estrategia
-              </strong>{" "}
-              para tu seguridad.
-            </p>
-            <p className="fs-5 text-white-50 lh-lg">
-              No improvisamos.{" "}
-              <strong>Gestionamos toda la documentación necesaria</strong> para
-              brindarle a nuestros clientes la seguridad correspondiente.
-              Además, buscamos que nuestros elementos estén capacitados en todos
-              los aspectos operativos y legales.
-            </p>
-          </div>
-
-          {/* Columna Derecha: Sectores */}
-          <div className="col-md-6">
-            <h3 className="text-white mb-4 fs-2 border-start border-warning border-4 ps-3">
-              Sectores que Abarcamos
-            </h3>
-            <p className="fs-5 text-white-50 mb-4">
-              Entendemos que cada entorno requiere un protocolo distinto. Por
-              eso, abarcamos diferentes áreas especializadas como:
-            </p>
-
-            <ul className="list-unstyled fs-5 text-white-50 lh-lg ps-2">
-              <li className="mb-3 d-flex align-items-start">
-                <span className="text-warning me-3">✓</span>
-                <span>
-                  Sector <strong className="text-white">Educativo</strong>{" "}
-                  (Escuelas y Universidades)
-                </span>
-              </li>
-              <li className="mb-3 d-flex align-items-start">
-                <span className="text-warning me-3">✓</span>
-                <span>
-                  Sector <strong className="text-white">Industrial</strong>{" "}
-                  (Fábricas y Bodegas)
-                </span>
-              </li>
-              <li className="mb-3 d-flex align-items-start">
-                <span className="text-warning me-3">✓</span>
-                <span>
-                  Sector <strong className="text-white">Residencial</strong>{" "}
-                  (Condominios y Privadas)
-                </span>
-              </li>
-              <li className="mb-3 d-flex align-items-start">
-                <span className="text-warning me-3">✓</span>
-                <span>
-                  Sector <strong className="text-white">Comercial</strong>{" "}
-                  (Plazas y Negocios)
-                </span>
-              </li>
-              <li className="mt-4 pt-3 border-top border-secondary fst-italic">
-                ...entre otros servicios personalizados según el giro de tu
-                empresa.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* 4. CONTACTO Y UBICACIÓN */}
+        {/* 3. MISIÓN, VISIÓN Y VALORES */}
         <div className="row g-4 mb-5">
-          <div className="col-md-6">
-            <div className="d-flex align-items-center bg-dark p-4 rounded-4 h-100 border border-secondary shadow">
-              <div className="fs-1 me-4">📞</div>
-              <div>
-                <p className="text-warning text-uppercase mb-1 small">
-                  Contáctanos
-                </p>
-                <p className="fs-3 fw-bold mb-0 text-white">999 980 4155</p>
+          <div className="col-md-4">
+            <div style={{ backgroundColor: "var(--cespy-surface)", border: "1px solid var(--cespy-border)", borderTop: "3px solid var(--cespy-blue)", padding: "30px", height: "100%" }}>
+              <span className="cespy-sub-caption">Misión</span>
+              <p style={{ color: "var(--cespy-text-muted)", fontSize: "14.5px", lineHeight: "1.7" }}>
+                Garantizar el resguardo y protección de los bienes, valores e
+                integridad física de los ocupantes del inmueble, en sector
+                educativo, industrial, residencial y comercial, a través de la
+                prestación de un servicio de seguridad privada intramuros,
+                diseñando estrategias de acuerdo con las necesidades específicas
+                de nuestra clientela, que proporcione por medio del factor humano
+                y tecnológico un clima de respeto, confiabilidad, tranquilidad y
+                responsabilidad social.
+              </p>
+            </div>
+          </div>
+
+          <div className="col-md-4">
+            <div style={{ backgroundColor: "var(--cespy-surface)", border: "1px solid var(--cespy-border)", borderTop: "3px solid #64748b", padding: "30px", height: "100%" }}>
+              <span className="cespy-sub-caption" style={{ color: "var(--cespy-text-light)" }}>Visión</span>
+              <p style={{ color: "var(--cespy-text-muted)", fontSize: "14.5px", lineHeight: "1.7" }}>
+                Convertir a nuestra empresa en un verdadero valor agregado para la
+                productividad y mejor éxito de nuestra clientela, proporcionando
+                servicios de Protección y Seguridad Privada de alta calidad,
+                respetuosos del estado de Derecho y de la mano de las autoridades
+                con responsabilidad social.
+              </p>
+            </div>
+          </div>
+
+          <div className="col-md-4">
+            <div style={{ backgroundColor: "var(--cespy-surface)", border: "1px solid var(--cespy-border)", borderTop: "3px solid var(--cespy-blue)", padding: "30px", height: "100%" }}>
+              <span className="cespy-sub-caption">Valores: Responsabilidad</span>
+              <p style={{ color: "var(--cespy-text-muted)", fontSize: "14.5px", lineHeight: "1.7" }}>
+                Ofrecemos respuestas precisas ante las circunstancias que nos
+                rodean aplicando nuestra experiencia al servicio. Actuamos de
+                manera consciente, lo que nos permite reflexionar, administrar,
+                orientar y valorar las consecuencias de nuestros actos, siempre
+                en un plano moral y profesional.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 4. SECTORES */}
+        <div className="row g-4 mb-5">
+          <div className="col-md-3 col-sm-6">
+            <div style={{ backgroundColor: "var(--cespy-surface)", border: "1px solid var(--cespy-border)", padding: "20px" }}>
+              <span className="cespy-sub-caption">Sector 01</span>
+              <h4 style={{ fontSize: "15px", color: "var(--cespy-white)" }}>Sector Educativo</h4>
+              <span style={{ fontSize: "13px", color: "var(--cespy-text-dim)" }}>Escuelas y Universidades</span>
+            </div>
+          </div>
+          <div className="col-md-3 col-sm-6">
+            <div style={{ backgroundColor: "var(--cespy-surface)", border: "1px solid var(--cespy-border)", padding: "20px" }}>
+              <span className="cespy-sub-caption">Sector 02</span>
+              <h4 style={{ fontSize: "15px", color: "var(--cespy-white)" }}>Sector Industrial</h4>
+              <span style={{ fontSize: "13px", color: "var(--cespy-text-dim)" }}>Fábricas y Bodegas</span>
+            </div>
+          </div>
+          <div className="col-md-3 col-sm-6">
+            <div style={{ backgroundColor: "var(--cespy-surface)", border: "1px solid var(--cespy-border)", padding: "20px" }}>
+              <span className="cespy-sub-caption">Sector 03</span>
+              <h4 style={{ fontSize: "15px", color: "var(--cespy-white)" }}>Sector Residencial</h4>
+              <span style={{ fontSize: "13px", color: "var(--cespy-text-dim)" }}>Condominios y Privadas</span>
+            </div>
+          </div>
+          <div className="col-md-3 col-sm-6">
+            <div style={{ backgroundColor: "var(--cespy-surface)", border: "1px solid var(--cespy-border)", padding: "20px" }}>
+              <span className="cespy-sub-caption">Sector 04</span>
+              <h4 style={{ fontSize: "15px", color: "var(--cespy-white)" }}>Sector Comercial</h4>
+              <span style={{ fontSize: "13px", color: "var(--cespy-text-dim)" }}>Plazas y Negocios</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 5. CONTACTO Y UBICACIÓN */}
+        <div className="row g-4 mb-5">
+          <div className="col-md-4">
+            <div className="cespy-contact-card" style={{ marginBottom: 0 }}>
+              <div className="label">Celular y Coordinación</div>
+              <div className="val">
+                <a href="tel:+529994983427">999 498 3427</a>
               </div>
             </div>
           </div>
-          <div className="col-md-6">
-            <div className="d-flex align-items-center bg-dark p-4 rounded-4 h-100 border border-secondary shadow">
-              <div className="fs-1 me-4">📍</div>
-              <div>
-                <p className="text-warning text-uppercase mb-1 small">
-                  Visítanos
-                </p>
-                <p className="fs-5 mb-0 text-white">
-                  Calle 65 #873 x 108 y 110, Almendros 3, <br /> Ciudad Caucel
-                </p>
+          <div className="col-md-4">
+            <div className="cespy-contact-card" style={{ marginBottom: 0 }}>
+              <div className="label">Correo Electrónico</div>
+              <div className="val" style={{ fontSize: "15px" }}>
+                <a href="mailto:cespycorporativo@gmail.com">cespycorporativo@gmail.com</a>
+              </div>
+            </div>
+          </div>
+          <div className="col-md-4">
+            <div className="cespy-contact-card" style={{ marginBottom: 0 }}>
+              <div className="label">Dirección Corporativa</div>
+              <div className="val" style={{ fontSize: "14px" }}>
+                Calle 65 No. 873 por 108 y 110, Caucel
               </div>
             </div>
           </div>
         </div>
 
-        {/* 5. MAPA */}
-        <div className="rounded-4 overflow-hidden shadow-lg border border-secondary">
+        {/* 6. MAPA */}
+        <div style={{ border: "1px solid var(--cespy-border)", overflow: "hidden" }}>
           <iframe
             title="Ubicación CESPY"
             src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3724.854127778277!2d-89.72426982474423!3d20.99848368064323!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjDCsDU5JzU0LjUiTiA4OcKwNDMnMTguMSJX!5e0!3m2!1sen!2smx!4v1767162048106!5m2!1sen!2smx"
             width="100%"
-            height="450"
+            height="400"
             style={{ border: 0, display: "block" }}
             loading="lazy"
             allowFullScreen
-          ></iframe>
+          />
         </div>
       </div>
     </section>

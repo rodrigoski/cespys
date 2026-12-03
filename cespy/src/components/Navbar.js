@@ -1,191 +1,160 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      // Activamos el efecto cristal cuando bajas más de 50px
-      setScrolled(window.scrollY > 50);
-    };
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const whatsappMessage = "Hola, vengo desde el sitio web y quiero cotizar";
-
-  // Cierra el menú en móvil al hacer clic
-  const handleNavClick = () => {
-    if (typeof window !== "undefined") {
-      const navbar = document.getElementById("navbarNav");
-      if (navbar && navbar.classList.contains("show")) {
-        // Bootstrap 5 maneja esto via JS, pero forzamos el cierre quitando la clase
-        navbar.classList.remove("show");
-      }
-    }
+  const isActive = (path) => {
+    if (path === "/" && pathname === "/") return true;
+    if (path !== "/" && pathname.startsWith(path)) return true;
+    return false;
   };
 
   return (
-    <>
-      <nav
-        className={`navbar navbar-expand-lg navbar-dark fixed-top ${
-          scrolled ? "navbar-scrolled" : "navbar-transparent"
-        }`}
-      >
-        <div className="container">
-          {/* LOGO */}
-          <Link
-            href="/"
-            className="navbar-brand d-flex align-items-center gap-2"
-          >
+    <header className="cespy-header">
+      <div className="wrap cespy-nav-container">
+        {/* LOGO & BRAND */}
+        <Link href="/" className="cespy-brand" onClick={closeMobileMenu}>
+          <div className="cespy-logo-badge">
             <Image
               src="/images/cespy.webp"
-              alt="Logo CESPY"
-              width={55}
-              height={55}
+              alt="CESPY Seguridad Privada"
+              width={44}
+              height={44}
               priority
               style={{ objectFit: "contain" }}
             />
-            <span className="fs-3 fw-bold letter-spacing-1">CESPY</span>
+          </div>
+          <div className="cespy-brand-text">
+            <span className="cespy-brand-name">CESPY</span>
+            <span className="cespy-brand-tagline">Seguridad Privada</span>
+          </div>
+        </Link>
+
+        {/* NAVEGACIÓN PRINCIPAL DESKTOP */}
+        <nav className="cespy-nav-links">
+          <Link
+            href="/"
+            className={`cespy-nav-item ${isActive("/") ? "active" : ""}`}
+          >
+            Inicio
+          </Link>
+          <Link
+            href="/servicios"
+            className={`cespy-nav-item ${isActive("/servicios") ? "active" : ""}`}
+          >
+            Servicios
+          </Link>
+          <Link
+            href="/nosotros"
+            className={`cespy-nav-item ${isActive("/nosotros") ? "active" : ""}`}
+          >
+            Nosotros
+          </Link>
+          <Link
+            href="/contacto"
+            className={`cespy-nav-item ${isActive("/contacto") ? "active" : ""}`}
+          >
+            Contacto
+          </Link>
+        </nav>
+
+        {/* ACCIONES DIRECTAS */}
+        <div className="cespy-nav-actions">
+          <a
+            href="tel:+529994983427"
+            className="cespy-nav-phone d-none d-lg-inline-flex"
+            title="Atención Telefónica CESPY"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>999 498 3427</span>
+          </a>
+
+          <Link href="/contacto" className="cespy-btn-primary">
+            Cotizar Servicio
           </Link>
 
-          {/* TOGGLER (HAMBURGUESA) */}
+          {/* BOTÓN MÓVIL */}
           <button
-            className="navbar-toggler border-0"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav"
-            aria-controls="navbarNav"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
+            className="cespy-mobile-toggle d-lg-none"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Abrir menú"
           >
-            <span className="navbar-toggler-icon"></span>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              {mobileMenuOpen ? (
+                <path d="M18 6L6 18M6 6l12 12" />
+              ) : (
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
           </button>
+        </div>
+      </div>
 
-          {/* LINKS */}
-          <div className="collapse navbar-collapse" id="navbarNav">
-            <ul className="navbar-nav ms-auto gap-3 fs-5 align-items-center text-center mt-3 mt-lg-0">
-              <li className="nav-item">
-                <Link
-                  href="/#inicio"
-                  className="nav-link btn-hover-effect"
-                  onClick={handleNavClick}
-                >
-                  Inicio
-                </Link>
-              </li>
-
-              <li className="nav-item">
-                <Link
-                  href="/#nosotros"
-                  className="nav-link btn-hover-effect"
-                  onClick={handleNavClick}
-                >
-                  Nosotros
-                </Link>
-              </li>
-
-              <li className="nav-item">
-                <Link
-                  href="/#servicios"
-                  className="nav-link btn-hover-effect"
-                  onClick={handleNavClick}
-                >
-                  Servicios
-                </Link>
-              </li>
-
-              <li className="nav-item">
-                <Link
-                  href="/#contactos"
-                  className="nav-link btn-hover-effect"
-                  onClick={handleNavClick}
-                >
-                  Contáctanos
-                </Link>
-              </li>
-
-              {/* WHATSAPP */}
-              <li className="nav-item mt-2 mt-lg-0">
-                <a
-                  href={`https://wa.me/529994983427?text=${encodeURIComponent(
-                    whatsappMessage
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-success rounded-pill px-4 fw-bold d-flex align-items-center justify-content-center gap-2 whatsapp-glow"
-                >
-                  <span>WhatsApp</span>
-                </a>
-              </li>
-            </ul>
+      {/* MENÚ MÓVIL DESPLEGABLE */}
+      {mobileMenuOpen && (
+        <div className="cespy-mobile-dropdown d-lg-none">
+          <Link
+            href="/"
+            className={`cespy-mobile-item ${isActive("/") ? "active" : ""}`}
+            onClick={closeMobileMenu}
+          >
+            Inicio
+          </Link>
+          <Link
+            href="/servicios"
+            className={`cespy-mobile-item ${isActive("/servicios") ? "active" : ""}`}
+            onClick={closeMobileMenu}
+          >
+            Servicios
+          </Link>
+          <Link
+            href="/nosotros"
+            className={`cespy-mobile-item ${isActive("/nosotros") ? "active" : ""}`}
+            onClick={closeMobileMenu}
+          >
+            Nosotros
+          </Link>
+          <Link
+            href="/contacto"
+            className={`cespy-mobile-item ${isActive("/contacto") ? "active" : ""}`}
+            onClick={closeMobileMenu}
+          >
+            Contacto
+          </Link>
+          <div style={{ paddingTop: "12px" }}>
+            <Link
+              href="/contacto"
+              className="cespy-btn-primary w-100"
+              onClick={closeMobileMenu}
+            >
+              Cotizar Servicio
+            </Link>
           </div>
         </div>
-      </nav>
-
-      {/* ESTILOS */}
-      <style jsx>{`
-        /* 1. BARRA TRANSPARENTE (Al inicio/Hero) */
-        .navbar-transparent {
-          background: transparent !important;
-          padding-top: 20px;
-          padding-bottom: 20px;
-          transition: all 0.4s ease;
-        }
-
-        /* 2. BARRA "CAMALEÓN" (Al bajar) */
-        .navbar-scrolled {
-          /* TRUCO: Usamos negro al 75% de opacidad. 
-             Esto permite que se vea el color de fondo (gris, degradado, etc.) 
-             a través de la barra. */
-          background-color: rgba(0, 0, 0, 0.75) !important;
-          
-          /* EFECTO CRISTAL: Desenfoca lo que pasa por detrás */
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px); /* Para Safari */
-
-          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-          padding-top: 10px;
-          padding-bottom: 10px;
-          transition: all 0.4s ease;
-        }
-
-        /* Estilo para los links normales */
-        .nav-link {
-          color: rgba(255,255,255,0.85) !important;
-          font-weight: 500;
-          transition: color 0.3s;
-        }
-        .nav-link:hover {
-          color: #ffc107 !important; /* Amarillo al pasar el mouse */
-        }
-
-        /* Botón de WhatsApp con brillo */
-        .whatsapp-glow {
-          box-shadow: 0 0 10px rgba(37, 211, 102, 0.3);
-          transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .whatsapp-glow:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
-          background-color: #1ebe5d !important;
-        }
-
-        /* Ajuste para móvil: Fondo sólido en el menú desplegable para leer bien */
-        @media (max-width: 991px) {
-          .navbar-collapse {
-            background-color: rgba(0,0,0,0.95);
-            padding: 20px;
-            border-radius: 15px;
-            margin-top: 10px;
-          }
-        }
-      `}</style>
-    </>
+      )}
+    </header>
   );
 }
